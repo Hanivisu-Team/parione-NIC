@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Perione</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group small {
+            display: block;
+            color: #999;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            color: #27ae60;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .credentials-box {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .credentials-box h3 {
+            color: #27ae60;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .credential-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .credential-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .credential-label {
+            color: #666;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .credential-value {
+            color: #333;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            font-size: 13px;
+            background: white;
+            padding: 8px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+
+        .copy-btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 11px;
+            margin-left: 10px;
+            border: none;
+            font-weight: 600;
+            width: auto;
+        }
+
+        .copy-btn:hover {
+            background: #764ba2;
+        }
+
+        .spinner {
+            display: none;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .button-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><img src="../images/perivana.png" height="50" > Perione</h1>
+        <p class="subtitle">Create your account to get started</p>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="company_name">Company Name <span class="required">*</span></label>
+                <input type="text" id="company_name" name="company_name" placeholder="Enter your company name" required>
+                <div class="error-message" id="company_name_error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                <small>We'll never share your email with anyone else</small>
+                <div class="error-message" id="email_error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="gstin">GSTIN</label>
+                <input type="text" id="gstin" name="gstin" placeholder="12-digit GSTIN (e.g., 27AAPCT1234A1Z0)">
+                <small>15 character GSTIN number (optional)</small>
+                <div class="error-message" id="gstin_error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username <span class="required">*</span></label>
+                <input type="text" id="username" name="username" placeholder="Choose a username" required>
+                <small>Minimum 4 characters, alphanumeric only</small>
+                <div class="error-message" id="username_error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password <span class="required">*</span></label>
+                <input type="password" id="password" name="password" placeholder="Enter a strong password" required>
+                <small>Minimum 8 characters with uppercase, lowercase, and numbers</small>
+                <div class="error-message" id="password_error"></div>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <div class="button-content">
+                    <span>Register</span>
+                    <div class="spinner" id="spinner"></div>
+                </div>
+            </button>
+        </form>
+
+        <div class="credentials-box" id="credentialsBox">
+            <h3>✓ Registration Successful!</h3>
+            <p style="margin-bottom: 15px; color: #666; font-size: 13px;">Save your credentials securely. You'll need these for API access.</p>
+            
+            <div class="credential-item">
+                <div class="credential-label">Client ID</div>
+                <div style="display: flex; align-items: center;">
+                    <div class="credential-value" id="clientIdValue"></div>
+                    <button class="copy-btn" onclick="copyToClipboard('clientIdValue')">Copy</button>
+                </div>
+            </div>
+
+            <div class="credential-item">
+                <div class="credential-label">Client Secret</div>
+                <div style="display: flex; align-items: center;">
+                    <div class="credential-value" id="clientSecretValue"></div>
+                    <button class="copy-btn" onclick="copyToClipboard('clientSecretValue')">Copy</button>
+                </div>
+            </div>
+
+            <div class="credential-item">
+                <div class="credential-label">Username</div>
+                <div class="credential-value" id="usernameValue"></div>
+            </div>
+
+            <div class="credential-item">
+                <div class="credential-label">Email</div>
+                <div class="credential-value" id="emailValue"></div>
+            </div>
+        </div>
+
+        <div class="login-link">
+            Already have an account? <a href="login.html">Login here</a>
+        </div>
+    </div>
+
+    <script>
+        const registerForm = document.getElementById('registerForm');
+        const credentialsBox = document.getElementById('credentialsBox');
+        const submitBtn = document.getElementById('submitBtn');
+        const spinner = document.getElementById('spinner');
+
+        // Clear error messages
+        function clearErrors() {
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.style.display = 'none';
+                el.textContent = '';
+            });
+        }
+
+        // Display error message
+        function showError(fieldName, message) {
+            const errorEl = document.getElementById(`${fieldName}_error`);
+            if (errorEl) {
+                errorEl.textContent = message;
+                errorEl.style.display = 'block';
+            }
+        }
+
+        // Validate form inputs
+        function validateForm() {
+            clearErrors();
+            let isValid = true;
+
+            const company_name = document.getElementById('company_name').value.trim();
+            if (!company_name) {
+                showError('company_name', 'Company name is required');
+                isValid = false;
+            }
+
+            const email = document.getElementById('email').value.trim();
+            if (!email) {
+                showError('email', 'Email is required');
+                isValid = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showError('email', 'Invalid email format');
+                isValid = false;
+            }
+
+            const gstin = document.getElementById('gstin').value.trim();
+            if (gstin && gstin.length !== 15) {
+                showError('gstin', 'GSTIN must be 15 characters');
+                isValid = false;
+            } else if (gstin && !/^[0-9A-Z]{15}$/.test(gstin)) {
+                showError('gstin', 'GSTIN must contain only numbers and uppercase letters');
+                isValid = false;
+            }
+
+            const username = document.getElementById('username').value.trim();
+            if (!username) {
+                showError('username', 'Username is required');
+                isValid = false;
+            } else if (username.length < 4) {
+                showError('username', 'Username must be at least 4 characters');
+                isValid = false;
+            } else if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+                showError('username', 'Username can only contain letters, numbers, and underscores');
+                isValid = false;
+            }
+
+            const password = document.getElementById('password').value;
+            if (!password) {
+                showError('password', 'Password is required');
+                isValid = false;
+            } else if (password.length < 8) {
+                showError('password', 'Password must be at least 8 characters');
+                isValid = false;
+            } else if (!/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password)) {
+                showError('password', 'Password must contain uppercase, lowercase, and numbers');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // Copy to clipboard
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const text = element.textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 2000);
+            });
+        }
+
+        // Handle form submission
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Validate form
+            if (!validateForm()) {
+                return;
+            }
+
+            // Disable button and show spinner
+            submitBtn.disabled = true;
+            spinner.style.display = 'block';
+
+            try {
+                const formData = {
+                    company_name: document.getElementById('company_name').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    gstin: document.getElementById('gstin').value.trim() || null,
+                    username: document.getElementById('username').value.trim(),
+                    password: document.getElementById('password').value
+                };
+                console.log('Submitting registration:', formData);
+
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                console.log('Received response:', response);
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    // Hide form and show credentials
+                    registerForm.style.display = 'none';
+                    credentialsBox.style.display = 'block';
+
+                    // Display credentials
+                    document.getElementById('clientIdValue').textContent = data.data.client_id;
+                    document.getElementById('clientSecretValue').textContent = data.data.client_secret;
+                    document.getElementById('usernameValue').textContent = data.data.username;
+                    document.getElementById('emailValue').textContent = data.data.email;
+                } else {
+                    const errorMessage = data.message || 'Registration failed. Please try again.';
+                    alert('Error: ' + errorMessage);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred. Please try again later.');
+            } finally {
+                // Re-enable button and hide spinner
+                submitBtn.disabled = false;
+                spinner.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

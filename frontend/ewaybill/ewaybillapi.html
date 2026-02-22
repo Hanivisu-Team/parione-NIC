@@ -1,0 +1,2801 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>E-WAY BILL API - Perione</title>
+<link rel="icon" type="image/png" href="../images/perivana.png">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{background:#f6f8fb}
+.api-header{background:#e9f2ff;padding:12px 16px;font-weight:600;cursor:pointer;border-radius:6px}
+.api-box{background:#fff;padding:20px;border-radius:6px;border:1px solid #dee2e6}
+pre{background:#0b1220;color:#00ff9d;padding:14px;border-radius:6px;font-size:13px;max-height:300px;overflow:auto}
+.input-error{border:2px solid #dc3545}
+
+
+        /* Gradient Background */
+        .gradient-navbar {
+        background: linear-gradient(
+            45deg,
+            #ff0000,
+            #ff7f00,
+            #ffff00,
+            #00ff00,
+            #00bfff,
+            #4b0082,
+            #8f00ff
+        );
+        background-size: 400% 400%;
+        animation: gradientBG 8s ease infinite;
+        }
+
+        /* Animation */
+        @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+        }
+
+        /* Optional: Button Hover Effect */
+        .btn-outline-light:hover {
+        background-color: white;
+        color: black !important;
+        }
+    
+</style>
+</head>
+
+<body>
+
+
+    <!-- Navbar -->
+  <nav class="navbar gradient-navbar text-white shadow-sm px-4 py-3">  
+    <!-- Left: Logo -->
+    <div class="d-flex align-items-center">
+        <img src="../images/perivana.png" height="40" class="me-2">
+        <span class="fw-bold fs-5 text-white">Perione Dashboard</span>
+    </div>
+    <!-- Right: Buttons -->
+    <div>
+      <a href="../einvoice/einvoiceapi.html"> <button class="btn btn-outline-light me-2">E-Invoice</button> </a>
+      <a href="/metrics_dashboard.html"> <button class="btn btn-outline-light me-2">Dashboard</button> </a>
+      <a href="../credentials.html"> <button class="btn btn-outline-light me-2">Credentials</button> </a>
+      <button class="btn btn-danger" onclick="logout()">Logout</button>
+    </div>
+ </nav>
+
+
+
+<div class="container mt-4">
+
+
+<!-- ================================================= -->
+<!-- AUTHENTICATION API (EXACT SAME STYLE AS EINVOICE) -->
+<!-- ================================================= -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#authBox">
+    <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+    Authentication API
+</div>
+
+
+<div class="collapse mt-2 api-box" id="authBox">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th>
+<th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control auth-input" name="email" /></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>username  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control auth-input" name="username"></td>
+<td>User Name</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>password  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input type="password" class="form-control auth-input" name="password"></td>
+<td>Password</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip_address  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control auth-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client_id  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control auth-input" name="client-id"></td> 
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client_secret  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control auth-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control auth-input" name="gstin"></td>
+<td>GSTIN number</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+
+<button class="btn btn-primary authBtn">Execute</button>
+<button class="btn btn-secondary clearAuth ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="authCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="authUrl"></pre>
+
+<h6>Status Code: <span class="badge bg-secondary authCode"></span></h6>
+
+<h6>Server Response</h6>
+<pre class="authResponse"></pre>
+
+</div>
+</div>
+
+
+<!-- ================================================= -->
+<!-- GENERATE EWB API (SWAGGER STYLE) -->
+<!-- ================================================= -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#genEwbBox">
+    <span class="badge text-bg-success rounded-pill me-2">POST</span>
+    Generate E-Way Bill API
+</div>
+
+<div class="collapse mt-2 api-box" id="genEwbBox">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th>
+<th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gen-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gen-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gen-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gen-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gen-input" name="gstin"></td>
+<td>GSTIN Number</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+
+</tbody>
+</table>
+
+
+<h6 class="mt-3">Request Body (JSON)  <span class="text-danger">*</span> <sup class="text-danger">required</sup></h6>
+
+
+<textarea id="genBody" class="form-control gen-input" name="body" rows="14">
+{
+  "supplyType": "O",
+  "subSupplyType": "1",
+  "subSupplyDesc": "",
+
+  "docType": "INV",
+  "docNo": "INV-1725",
+  "docDate": "30/01/2026",
+
+  "fromGstin": "29AARFB4347G000",
+  "fromTrdName": "Bluefox Traders",
+  "fromAddr1": "MG Road",
+  "fromAddr2": "",
+  "fromPlace": "Bengaluru",
+  "fromPincode": 560001,
+  "actFromStateCode": 29,
+  "fromStateCode": 29,
+
+  "toGstin": "URP",
+  "toTrdName": "Test Buyer",
+  "toAddr1": "Main Road",
+  "toAddr2": "",
+  "toPlace": "Mysuru",
+  "toPincode": 560001,
+  "actToStateCode": 29,
+  "toStateCode": 29,
+
+  "transactionType": 1,
+
+  "otherValue": 0,
+  "totalValue": 80,
+  "cgstValue": 7.2,
+  "sgstValue": 7.2,
+  "igstValue": 0,
+  "cessValue": 0,
+  "cessNonAdvolValue": 0,
+  "totInvValue": 94.4,
+
+  "transporterId": "29AARFB4347G000",
+  "transporterName": "SELF",
+  "transDocNo": "",
+  "transMode": "1",
+  "transDistance": 5,
+  "transDocDate": "16/02/2026",
+  "vehicleNo": "KA01AB1234",
+  "vehicleType": "R",
+
+  "itemList": [
+    {
+      "productName": "Wheat",
+      "productDesc": "Wheat",
+      "hsnCode": 1001,
+      "quantity": 2,
+      "qtyUnit": "NOS",
+      "cgstRate": 9,
+      "sgstRate": 9,
+      "igstRate": 0,
+      "cessRate": 0,
+      "cessNonadvol": 0,
+      "taxableAmount": 80
+    }
+  ]
+}
+</textarea>
+
+
+<br>
+
+<button class="btn btn-success genBtn">Execute</button>
+<button class="btn btn-secondary clearGen ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="genCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="genUrl"></pre>
+
+<h6>Status Code: <span class="badge bg-secondary genCode"></span></h6>
+
+<h6>Server Response</h6>
+<pre class="genResponse"></pre>
+
+</div>
+</div>
+
+
+<!-- ================================================= -->
+<!-- CONSOLIDATED EWAY BILL -->
+<!-- ================================================= -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#conBox">
+    <span class="badge text-bg-success rounded-pill me-2">POST</span>
+    Generate Consolidated E-Way Bill
+</div>
+
+<div class="collapse mt-2 api-box" id="conBox">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th>
+<th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control con-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control con-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control con-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control con-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control con-input" name="gstin"></td>
+<td>GSTIN number</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+
+<h6>Request Body (JSON) <span class="text-danger">*</span> <sup class="text-danger">required</sup>
+<textarea id="conBody" class="form-control" rows="10">
+{
+  "fromPlace": "FRAZER TOWN",
+  "fromState": 29,
+  "vehicleNo": "KA01AB1234",
+  "transMode": "1",
+  "transDocNo": "DOC123",
+  "transDocDate": "30/01/2026",
+  "tripSheetEwbBills": [
+    { "ewbNo": 38100928489 }
+  ]
+}
+</textarea>
+
+<br>
+
+<button class="btn btn-success conBtn">Execute</button>
+<button class="btn btn-secondary clearCon ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="conCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="conUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="conCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="conResponse"></pre>
+
+</div>
+</div>
+
+
+<!-- ================================================= -->
+<!-- UPDATE PART B (Vehicle Update) -->
+<!-- ================================================= -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#partBBox">
+    <span class="badge text-bg-success rounded-pill me-2">POST</span>
+    Update Part-B (Vehicle Update)
+</div>
+
+<div class="collapse mt-2 api-box" id="partBBox">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th>
+<th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control partb-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control partb-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control partb-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control partb-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control partb-input" name="gstin"></td>
+<td>GSTIN number</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<h6>Request Body (JSON) <span class="text-danger">*</span> <sup class="text-danger">required</sup></h6>
+
+<textarea id="partBBody" class="form-control" rows="9">
+{
+  "ewbNo": 38100928489,
+  "vehicleNo": "ABC1234",
+  "fromPlace": "FRAZER TOWN",
+  "fromState": 29,
+  "reasonCode": "1",
+  "reasonRem": "Vehicle Break Down",
+  "transDocNo": "12",
+  "transDocDate": "30/01/2026",
+  "transMode": "1"
+}
+</textarea>
+
+<br>
+
+<button class="btn btn-success partBBtn">Execute</button>
+<button class="btn btn-secondary clearPartB ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="partBCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="partBUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="partBCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="partBResponse"></pre>
+
+</div>
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- CANCEL E-WAY BILL -->
+<!-- ================================================= -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#cancelBox">
+    <span class="badge text-bg-success rounded-pill me-2">POST</span>
+    Cancel E-Way Bill
+</div>
+
+<div class="collapse mt-2 api-box" id="cancelBox">
+
+<!-- <div class="alert alert-warning" role="alert">
+  <strong>⚠️ Authentication Required:</strong> You must run the <strong>Authentication API</strong> first to get a token. Then the token will be automatically attached to this request.
+</div> -->
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th>
+<th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control cancel-input" name="email" placeholder="e.g., test@example.com"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control cancel-input" name="ip-address" placeholder="e.g., 192.168.1.1"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control cancel-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control cancel-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control cancel-input" name="gstin" placeholder="e.g., 29AARFB4347G000"></td>
+<td>GSTIN number</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<h6>Request Body (JSON) <span class="text-danger">*</span> <sup class="text-danger">required</sup></h6>
+
+<textarea id="cancelBody" class="form-control" rows="6">
+{
+  "ewbNo": 38100928489,
+  "cancelRsnCode": 2,
+  "cancelRmrk": "Order Cancelled"
+}
+</textarea>
+
+<br>
+
+<button class="btn btn-success cancelBtn">Execute</button>
+<button class="btn btn-secondary clearCancel ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="cancelCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="cancelUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="cancelCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="cancelResponse"></pre>
+
+</div>
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- REJECT E-WAY BILL -->
+<!-- ================================================= -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#rejectBox">
+    <span class="badge text-bg-success rounded-pill me-2">POST</span>
+    Reject E-Way Bill
+</div>
+
+<div class="collapse mt-2 api-box" id="rejectBox">
+
+<div class="alert alert-warning" role="alert">
+  <strong>⚠️ Authentication Required:</strong> You must run the <strong>Authentication API</strong> first to get a token. Then the token will be automatically attached to this request.
+</div>
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th>
+<th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control reject-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control reject-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control reject-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control reject-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control reject-input" name="gstin"></td>
+<td>GSTIN number</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<h6>Request Body (JSON) <span class="text-danger">*</span> <sup class="text-danger">required</sup></h6>
+
+<textarea id="rejectBody" class="form-control" rows="5">
+{
+  "ewbNo": 31100982644
+}
+</textarea>
+
+<br>
+
+<button class="btn btn-success rejectBtn">Execute</button>
+<button class="btn btn-secondary clearReject ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="rejectCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="rejectUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="rejectCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="rejectResponse"></pre>
+
+</div>
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- UPDATE TRANSPORTER -->
+<!-- ================================================= -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#updateTransporterBox">
+    <span class="badge text-bg-success rounded-pill me-2">POST</span>
+    Update Transporter
+</div>
+
+<div class="collapse mt-2 api-box" id="updateTransporterBox">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th>
+<th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ut-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ut-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ut-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ut-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ut-input" name="gstin"></td>
+<td>GSTIN number</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<h6>Request Body (JSON) <span class="text-danger">*</span> <sup class="text-danger">required</sup></h6>
+
+<textarea id="utBody" class="form-control" rows="5">
+{
+  "ewbNo": 38100928489,
+  "transporterId": "05AAACG0904A1ZL"
+}
+</textarea>
+
+<br>
+
+<button class="btn btn-success utBtn">Execute</button>
+<button class="btn btn-secondary clearUt ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="utCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="utUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="utCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="utResponse"></pre>
+
+</div>
+</div>
+
+
+
+
+<!-- ================================================= -->
+<!-- EXTEND VALIDITY -->
+<!-- ================================================= -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#extendBox">
+    <span class="badge text-bg-success rounded-pill me-2">POST</span>
+    Extend Validity of E-Way Bill
+</div>
+
+<div class="collapse mt-2 api-box" id="extendBox">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th>
+<th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ex-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ex-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ex-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ex-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ex-input" name="gstin"></td>
+<td>GSTIN number</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<h6>Request Body (JSON) <span class="text-danger">*</span> <sup class="text-danger">required</sup></h6>
+
+<textarea id="exBody" class="form-control" rows="10">
+{
+  "ewbNo": 38100928489,
+  "vehicleNo": "ABC1234",
+  "fromPlace": "FRAZER TOWN",
+  "fromState": 29,
+  "remainingDistance": 50,
+  "transDocNo": "12",
+  "transDocDate": "11/12/2024",
+  "transMode": "1",
+  "extnRsnCode": 1,
+  "extnRemarks": "Natural Calamity",
+  "fromPincode": 560001,
+  "consignmentStatus": "M",
+  "transitType": "R",
+  "addressLine1": "",
+  "addressLine2": "",
+  "addressLine3": ""
+}
+</textarea>
+
+<br>
+
+<button class="btn btn-success exBtn">Execute</button>
+<button class="btn btn-secondary clearEx ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="exCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="exUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="exCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="exResponse"></pre>
+
+</div>
+</div>
+
+
+<!-- =============================================== -->
+<!-- REGENERATE CONSOLIDATED EWB (TRIP SHEET) -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#regenTrip">
+    <span class="badge text-bg-success rounded-pill me-2">POST</span>
+    Regenerate Consolidated EWB (Trip Sheet)
+</div>
+
+<div class="collapse mt-2 api-box" id="regenTrip">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th>
+<th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control rt-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control rt-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control rt-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control rt-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control rt-input" name="gstin"></td>
+<td>GSTIN number</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<h6>Request Body (JSON) <span class="text-danger">*</span> <sup class="text-danger">required</sup></h6>
+
+<textarea id="rtBody" class="form-control" rows="8">
+{
+  "tripSheetNo": 301009432,
+  "vehicleNo": "ABC1234",
+  "fromPlace": "FRAZER TOWN",
+  "fromState": 5,
+  "reasonCode": "1",
+  "reasonRem": "Natural Calamity",
+  "transDocNo": "12",
+  "transDocDate": "20/02/2024",
+  "transMode": "1"
+}
+</textarea>
+
+<br>
+
+<button class="btn btn-success rtBtn">Execute</button>
+<button class="btn btn-secondary clearRt ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="rtCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="rtUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="rtCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="rtResponse"></pre>
+
+</div>
+</div>
+
+
+
+<!-- =============================================== -->
+<!-- GET EWB DETAILS -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#getEwb">
+    <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+    Get EwayBill Details
+</div>
+
+<div class="collapse mt-2 api-box" id="getEwb">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th>
+<th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ge-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ewbNo <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ge-input" name="ewbno" ></td>
+<td>E-Way Bill Number</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ge-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ge-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ge-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ge-input" name="gstin"></td>
+<td>GSTIN number</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<br>
+
+<button class="btn btn-primary geBtn">Execute</button>
+<button class="btn btn-secondary clearGe ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="geCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="geUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="geCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="geResponse"></pre>
+
+</div>
+</div>
+
+
+<!-- =============================================== -->
+<!-- GET EWB OF OTHER PARTY -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#getOtherParty">
+    <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+    Get EwayBills Of Other Party
+</div>
+
+<div class="collapse mt-2 api-box" id="getOtherParty">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th>
+<th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gop-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>date <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gop-input" placeholder="dd/MM/yyyy" name="date"></td>
+<td>E-way bill generated Date(dd/MM/YYYY)</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gop-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gop-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gop-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gop-input" name="gstin"></td>
+<td>GSTIN</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<button class="btn btn-primary gopBtn">Execute</button>
+<button class="btn btn-secondary clearGop ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="gopCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="gopUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="gopCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="gopResponse"></pre>
+
+</div>
+</div>
+
+
+<!-- =============================================== -->
+<!-- GET CONSOLIDATED EWB -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#getConsolidated">
+    <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+    Get Consolidated E-Way Bill
+</div>
+
+<div class="collapse mt-2 api-box" id="getConsolidated">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th>
+<th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gce-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>tripSheetNo <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gce-input" name="tripSheetNo"></td>
+<td>Consolidated E-way bill number</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gce-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gce-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gce-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gce-input" name="gstin"></td>
+<td>GSTIN</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<button class="btn btn-primary gceBtn">Execute</button>
+<button class="btn btn-secondary clearGce ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="gceCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="gceUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="gceCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="gceResponse"></pre>
+
+</div>
+</div>
+
+
+
+<!-- =============================================== -->
+<!-- GET GSTIN DETAILS -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#getGstin">
+    <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+    Get GSTIN Details
+</div>
+
+<div class="collapse mt-2 api-box" id="getGstin">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th>
+<th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gstd-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>GSTIN <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gstd-input" name="GSTIN"></td>
+<td>GSTIN number for which the details are required</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gstd-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gstd-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gstd-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control gstd-input" name="gstin"></td>
+<td>Your GSTIN</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<button class="btn btn-primary gstdBtn">Execute</button>
+<button class="btn btn-secondary clearGstd ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="gstdCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="gstdUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="gstdCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="gstdResponse"></pre>
+
+</div>
+</div>
+
+
+
+<!-- =============================================== -->
+<!-- GET TRANSIN DETAILS -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#getTransin">
+    <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+    Get Transporter / Transin Details
+</div>
+
+<div class="collapse mt-2 api-box" id="getTransin">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th> <th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control trn-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>trn_no <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control trn-input" name="trn_no"></td>
+<td>Transporter GSTIN or Transin for which the details are required</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control trn-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control trn-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control trn-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control trn-input" name="gstin"></td>
+<td>Your GSTIN</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<button class="btn btn-primary trnBtn">Execute</button>
+<button class="btn btn-secondary clearTrn ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="trnCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="trnUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="trnCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="trnResponse"></pre>
+
+</div>
+</div>
+
+
+
+<!-- =============================================== -->
+<!-- GET ERROR LIST -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#getErrorList">
+    <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+    Get NIC Error List
+</div>
+
+<div class="collapse mt-2 api-box" id="getErrorList">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th> <th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control err-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control err-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control err-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control err-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control err-input" name="gstin"></td>
+<td>GSTIN Number</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<button class="btn btn-primary errBtn">Execute</button>
+<button class="btn btn-secondary clearErr ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="errCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="errUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="errCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="errResponse"></pre>
+
+</div>
+</div>
+
+
+<!-- =============================================== -->
+<!-- GET HSN DETAILS -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#getHsn">
+    <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+    Get HSN Details
+</div>
+
+<div class="collapse mt-2 api-box" id="getHsn">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th> <th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control hsn-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>hsncode <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control hsn-input" name="hsncode"></td>
+<td>hsncode for which the details are required</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control hsn-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control hsn-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control hsn-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control hsn-input" name="gstin"></td>
+<td>Your GSTIN</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<button class="btn btn-primary hsnBtn">Execute</button>
+<button class="btn btn-secondary clearHsn ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="hsnCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="hsnUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="hsnCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="hsnResponse"></pre>
+
+</div>
+</div>
+
+
+<!-- =============================================== -->
+<!-- INITIATE MULTI VEHICLE MOVEMENT -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#multiVehicle">
+    <span class="badge text-bg-success rounded-pill me-2">POST</span>
+    Initiate Multi Vehicle Movement
+</div>
+
+<div class="collapse mt-2 api-box" id="multiVehicle">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th> <th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control mv-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control mv-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control mv-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control mv-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control mv-input" name="gstin"></td>
+<td>GSTIN Number</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+
+<!-- Request Body -->
+<label class="fw-bold">Request Body (JSON)</label>
+<textarea class="form-control mt-2 mv-body" rows="10">
+{
+  "ewbNo": 3810092849,
+  "fromPlace": "FRAZER TOWN",
+  "fromState": 29,
+  "toPlace": "BEML NAGAR",
+  "toState": 29,
+  "reasonCode": "1",
+  "reasonRem": "Due to Break Down",
+  "totalQuantity": 1,
+  "unitCode": "BOX",
+  "transMode": "1"
+}
+</textarea>
+
+<br>
+
+<button class="btn btn-success mvBtn">Execute</button>
+<button class="btn btn-secondary clearMv ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="mvCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="mvUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="mvCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="mvResponse"></pre>
+
+</div>
+</div>
+
+
+<!-- =============================================== -->
+<!-- ADD MULTI VEHICLES -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#addMultiVehicle">
+    <span class="badge text-bg-success rounded-pill me-2">POST</span>
+    Add Multi Vehicles
+</div>
+
+<div class="collapse mt-2 api-box" id="addMultiVehicle">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th> <th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control amv-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control amv-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control amv-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control amv-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control amv-input" name="gstin"></td>
+<td>GSTIN Number</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+
+<!-- JSON BODY -->
+<label class="fw-bold">Request Body (JSON)</label>
+
+<textarea class="form-control mt-2 amv-body" rows="10">
+{
+  "ewbNo": 3810092849,
+  "vehicleNo": "ABC1234",
+  "groupNo": "1",
+  "transDocNo": "12",
+  "transDocDate": "11/12/2024",
+  "quantity": 1
+}
+</textarea>
+
+<br>
+
+<button class="btn btn-success amvBtn">Execute</button>
+<button class="btn btn-secondary clearAmv ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="amvCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="amvUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="amvCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="amvResponse"></pre>
+
+</div>
+</div>
+
+
+<!-- =============================================== -->
+<!-- CHANGE MULTI VEHICLES -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#changeMultiVehicle">
+    <span class="badge text-bg-success rounded-pill me-2">POST</span>
+    Change Multi Vehicles
+</div>
+
+<div class="collapse mt-2 api-box" id="changeMultiVehicle">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th> <th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control cmv-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control cmv-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control cmv-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control cmv-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control cmv-input" name="gstin"></td>
+<td>GSTIN number</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+
+<!-- JSON BODY -->
+<label class="fw-bold">Request Body (JSON)</label>
+
+<textarea class="form-control mt-2 cmv-body" rows="10">
+{
+  "ewbNo": 3810092849,
+  "groupNo": 1,
+  "oldvehicleNo": "ABC1234",
+  "newVehicleNo": "ABC4321",
+  "oldTranNo": "trn/06/20",
+  "newTranNo": "sumitra/06/2021",
+  "fromPlace": "FRAZER TOWN",
+  "fromState": 29,
+  "reasonCode": "1",
+  "reasonRem": "Due to Break Down"
+}
+</textarea>
+
+<br>
+
+<button class="btn btn-success cmvBtn">Execute</button>
+<button class="btn btn-secondary clearCmv ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="cmvCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="cmvUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="cmvCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="cmvResponse"></pre>
+
+</div>
+</div>
+
+
+
+<!-- =============================================== -->
+<!-- GET EWB GENERATED BY CONSIGNER -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#getEwbConsigner">
+    <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+    Get EwayBill by Consigner
+</div>
+
+<div class="collapse mt-2 api-box" id="getEwbConsigner">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th> <th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ewbCons-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>docType <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ewbCons-input" name="docType" placeholder="INV / BIL / BOE / CHL / OTH"></td>
+<td>Document Type</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>docNo <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ewbCons-input" name="docNo"></td>
+<td>Document Number</td>
+<td>(query)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ewbCons-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ewbCons-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ewbCons-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ewbCons-input" name="gstin"></td>
+<td>GSTIN number</td>
+<td>(header)</td>
+<td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<button class="btn btn-primary ewbConsBtn">Execute</button>
+<button class="btn btn-secondary clearEwbCons ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="ewbConsCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="ewbConsUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="ewbConsCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="ewbConsResponse"></pre>
+
+</div>
+</div>
+
+
+<!-- =============================================== -->
+<!-- GET EWB FOR TRANSPORTER BY STATE -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#getEwbByState">
+    <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+    Get EwayBills For Transporter By State
+</div>
+
+<div class="collapse mt-2 api-box" id="getEwbByState">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th>
+<th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control state1-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td><td>string</td>
+</tr>
+
+<tr>
+<td>stateCode <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control state1-input" name="stateCode" ></td>
+<td>State Code of E-way bill generator</td>
+<td>(query)</td><td>string</td>
+</tr>
+
+<tr>
+<td>date <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control state1-input" name="date" placeholder="dd/mm/yyyy"></td>
+<td>E-way bill generated Date(dd/MM/YYYY)</td>
+<td>(query)</td><td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control state1-input" name="ip-address" /></td>
+<td>IP Address</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control state1-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control state1-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control state1-input" name="gstin"></td>
+<td>GSTIN number</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<button class="btn btn-primary state1Btn">Execute</button>
+<button class="btn btn-secondary clearState ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="state1Curl"></pre>
+
+<h6>Request URL</h6>
+<pre class="state1Url"></pre>
+
+<h6>Status Code</h6>
+<pre class="state1CodeRes"></pre>
+
+<h6>Server Response</h6>
+<pre class="stateResponse"></pre>
+
+</div>
+</div>
+
+
+<!-- =============================================== -->
+<!-- GET EWB BY DATE -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#getEwbByDate">
+    <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+    Get Eway Bills By Date
+</div>
+
+<div class="collapse mt-2 api-box" id="getEwbByDate">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th>
+<th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ewbdate-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td><td>string</td>
+</tr>
+
+<tr>
+<td>date <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ewbdate-input" name="date" placeholder="dd/mm/yyyy"></td>
+<td>EWB Generated Date</td>
+<td>(query)</td><td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ewbdate-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ewbdate-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ewbdate-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control ewbdate-input" name="gstin"></td>
+<td>GSTIN number</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<button class="btn btn-primary ewbdateBtn">Execute</button>
+<button class="btn btn-secondary clearEwbDate ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="ewbdateCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="ewbdateUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="ewbdateCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="ewbdateResponse"></pre>
+
+</div>
+</div>
+
+
+
+<!-- =============================================== -->
+<!-- GET EWB REJECTED BY OTHERS -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#getRejectedEwb">
+    <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+    Get Eway Bills Rejected By Others
+</div>
+
+<div class="collapse mt-2 api-box" id="getRejectedEwb">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th> <th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control rejected-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td><td>string</td>
+</tr>
+
+<tr>
+<td>date <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control rejected-input" name="date" placeholder="dd/mm/yyyy"></td>
+<td>E-way bill generated Date(dd/MM/YYYY)</td>
+<td>(query)</td><td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control rejected-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control rejected-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control rejected-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control rejected-input" name="gstin"></td>
+<td>GSTIN number</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<button class="btn btn-primary rejectedBtn">Execute</button>
+<button class="btn btn-secondary clearRejected ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="rejectedCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="rejectedUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="rejectedCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="rejectedResponse"></pre>
+
+</div>
+</div>
+
+
+
+<!-- =============================================== -->
+<!-- GET EWB FOR TRANSPORTER BY DATE -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#transporterDate">
+    <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+    Get EWay Bill for Transporter By Date
+</div>
+
+<div class="collapse mt-2 api-box" id="transporterDate">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th> <th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td><td>string</td>
+</tr>
+
+<tr>
+<td>date <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-input" name="date" placeholder="dd/mm/yyyy"></td>
+<td>E-way bill generated Date(dd/MM/YYYY)</td>
+<td>(query)</td><td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-input" name="gstin"></td>
+<td>GSTIN number</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<button class="btn btn-primary transporterBtn">Execute</button>
+<button class="btn btn-secondary clearTransporter ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="transporterCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="transporterUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="transporterCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="transporterResponse"></pre>
+
+</div>
+</div>
+
+
+
+<!-- =============================================== -->
+<!-- GET EWB FOR TRANSPORTER BY GSTIN + DATE -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#transporterGstin">
+    <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+    Get EWay Bills For Transporter By GSTIN + Date
+</div>
+
+<div class="collapse mt-2 api-box" id="transporterGstin">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th> <th>Data Type</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-gstin-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td><td>string</td>
+</tr>
+
+<tr>
+<td>Gen_gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-gstin-input" name="Gen_gstin"></td>
+<td>GSTIN of E-way bill generator</td>
+<td>(query)</td><td>string</td>
+</tr>
+
+<tr>
+<td>date <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-gstin-input" name="date" placeholder="dd/mm/yyyy"></td>
+<td>E-way bill generated Date(dd/MM/YYYY)</td>
+<td>(query)</td><td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-gstin-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-gstin-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-gstin-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-gstin-input" name="gstin"></td>
+<td>GSTIN number</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+</tbody>
+</table>
+
+<button class="btn btn-primary transporterGstinBtn">Execute</button>
+<button class="btn btn-secondary clearTransporterGstin ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="transporterGstinCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="transporterGstinUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="transporterGstinCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="transporterGstinResponse"></pre>
+
+</div>
+</div>
+
+
+<!-- =============================================== -->
+<!-- GET EWB REPORT BY TRANSPORTER ASSIGNED DATE -->
+<!-- =============================================== -->
+
+<div class="mt-4">
+
+<div class="api-header" data-bs-toggle="collapse" data-bs-target="#transporterAssigned">
+    <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+    Get EwayBill Report By Transporter Assigned Date
+</div>
+
+<div class="collapse mt-2 api-box" id="transporterAssigned">
+
+<table class="table table-sm table-bordered">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Description</th>
+<th>Parameter Type</th> <th>Data Type</th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+<td>email <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-assigned-input" name="email"></td>
+<td>User Email</td>
+<td>(query)</td><td>string</td>
+</tr>
+
+<tr>
+<td>date <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-assigned-input" name="date" placeholder="dd/mm/yyyy"></td>
+<td>E-way bill generated Date(dd/MM/YYYY)</td>
+<td>(query)</td><td>string</td>
+</tr>
+
+<tr>
+<td>stateCode <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-assigned-input" name="stateCode"></td>
+<td>State Code of E-way bill generator</td>
+<td>(query)</td><td>string</td>
+</tr>
+
+<tr>
+<td>ip-address <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-assigned-input" name="ip-address"></td>
+<td>IP Address</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>client-id <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-assigned-input" name="client-id"></td>
+<td>Client ID</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>client-secret <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-assigned-input" name="client-secret"></td>
+<td>Client Secret</td>
+<td>(header)</td><td>string</td>
+</tr>
+
+<tr>
+<td>gstin <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+<td><input class="form-control transporter-assigned-input" name="gstin"></td>
+<td>GSTIN number</td>
+<td>(header)</td><td>string</td>
+</tr>
+<tbody>
+
+</table>
+
+<button class="btn btn-primary transporterAssignedBtn">Execute</button>
+<button class="btn btn-secondary clearTransporterAssigned ms-2">Clear</button>
+
+<hr>
+
+<h6>Curl</h6>
+<pre class="transporterAssignedCurl"></pre>
+
+<h6>Request URL</h6>
+<pre class="transporterAssignedUrl"></pre>
+
+<h6>Status Code</h6>
+<pre class="transporterAssignedCode"></pre>
+
+<h6>Server Response</h6>
+<pre class="transporterAssignedResponse"></pre>
+
+</div>
+</div>
+<footer class="bg-primary text-white text-center py-3 shadow-sm fixed-bottom">
+  <small class="text-white"> &copy; 2026 Parione. All Rights Reserved.</small>
+</footer>
+
+<script>
+    if (!localStorage.getItem('hvt_token')) {
+      window.location.href = '../login.html';
+    }
+  </script>
+
+
+<script>
+function logout(){
+  localStorage.clear();
+  window.location.href='../login.html';
+}
+</script>
+<script src="ewb_utils.js"></script>
+<script src="ewb_app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,796 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>e-Invoice - Perione</title>
+    <link rel="icon" type="image/png" href="../images/perivana.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+    body{background:#f6f8fb}
+
+    .topbar{
+      background:#0d6efd;
+      height:60px;
+      color:#fff;
+    }
+
+    .api-header{
+      background:#e9f2ff;
+      padding:14px 18px;
+      font-weight:600;
+      cursor:pointer;
+      border-radius:6px;
+      margin-bottom:8px;
+    }
+
+    .api-box{
+      background:#fff;
+      padding:20px;
+      border-radius:6px;
+      border:1px solid #dee2e6;
+    }
+
+    pre{
+      background:#0b1220;
+      color:#00ff9d;
+      padding:14px;
+      border-radius:6px;
+      font-size:13px;
+      max-height:300px;
+      overflow:auto;
+    }
+        /* Gradient Background */
+        .gradient-navbar {
+        background: linear-gradient(
+            45deg,
+            #ff0000,
+            #ff7f00,
+            #ffff00,
+            #00ff00,
+            #00bfff,
+            #4b0082,
+            #8f00ff
+        );
+        background-size: 400% 400%;
+        animation: gradientBG 8s ease infinite;
+        }
+
+        /* Animation */
+        @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+        }
+
+        /* Optional: Button Hover Effect */
+        .btn-outline-light:hover {
+        background-color: white;
+        color: black !important;
+        }
+    </style>
+  </head>
+
+  <body>
+
+      <!-- Navbar -->
+  <nav class="navbar gradient-navbar text-white shadow-sm px-4 py-3">  
+    <!-- Left: Logo -->
+    <div class="d-flex align-items-center">
+        <img src="../images/perivana.png" height="40" class="me-2">
+        <span class="fw-bold fs-5 text-white">Perione Dashboard</span>
+    </div>
+        <!-- Right: Buttons -->
+        <div>
+         <a href="../ewaybill/ewaybillapi.html"> <button class="btn btn-outline-light me-2">E- Way Bill</button> </a>
+          <a href="/metrics_dashboard.html"> <button class="btn btn-outline-light me-2">Dashboard</button> </a>
+          <a href="../credentials.html"> <button class="btn btn-outline-light me-2">Credentials</button> </a>
+          <button class="btn btn-danger" onclick="logout()">Logout</button>
+        </div>
+ </nav>
+
+    <div class="container mt-4">
+
+    <!-- ================================================= -->
+    <!-- AUTH -->
+    <!-- ================================================= -->
+      <div class="mb-3">
+        <div class="api-header" data-bs-toggle="collapse" data-bs-target="#authBox">
+            <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+            Authentication API
+        </div>
+
+        <div class="collapse api-box" id="authBox">
+          <table class="table table-sm table-bordered">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Value</th>
+                <th>Description</th>
+                <th>Parameter Type</th>
+                <th>Data Type</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>email  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control auth auth-input" name="email" /></td>
+                <td>User Email</td>
+                <td>(query)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td>username  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control auth auth-input" name="username"></td>
+                <td>User Name</td>
+                <td>(query)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td>password  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input type="password" class="form-control auth auth-input" name="password"></td>
+                <td>Password</td>
+                <td>(query)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td>ip_address  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control auth auth-input" name="ip-address"></td>
+                <td>IP Address</td>
+                <td>(header)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td>client_id  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control auth auth-input" name="client-id"></td> 
+                <td>Client ID</td>
+                <td>(header)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td>client_secret  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control auth auth-input" name="client-secret"></td>
+                <td>Client Secret</td>
+                <td>(header)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td>gstin  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control auth auth-input" name="gstin"></td>
+                <td>GSTIN number</td>
+                <td>(header)</td>
+                <td>string</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <button class="btn btn-primary" onclick="runAuth()">Execute</button>
+
+          <hr>
+          <h6>Curl</h6><pre id="authCurl"></pre>
+          <h6>Request URL</h6><pre id="authUrl"></pre>
+          <h6>Status Code</h6><pre id="authStatusCode"></pre>
+          <h6>Response</h6><pre id="authRes"></pre>
+        </div>
+      </div>
+
+    <!-- ================================================= -->
+    <!-- GST -->
+    <!-- ================================================= -->
+      <div class="mb-3">
+        <div class="api-header" data-bs-toggle="collapse" data-bs-target="#gstBox">
+            <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+            GSTIN Details
+        </div>
+
+        <div class="collapse api-box" id="gstBox">
+          <table class="table table-sm table-bordered">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Value</th>
+                <th>Description</th>
+                <th>Parameter Type</th>
+                <th>Data Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>GSTIN  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control gst" name="param1" placeholder="GSTIN"></td>
+                <td>GSTIN</td>
+                <td>(query)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td> Email  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control gst" name="email" placeholder="Email"></td>
+                <td>User Email</td>
+                <td>(query)</td>
+                <td>string</td>
+              </tr>
+              <tr>  
+                <td>IP Address  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control gst" name="ip-address" placeholder="IP Address"></td>
+                <td>IP Address</td>
+                <td>(header)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td>Client ID  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control gst" name="client-id" placeholder="Client ID"></td>
+                <td>Client ID</td>
+                <td>(header)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td>Client Secret  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control gst" name="client-secret" placeholder="Client Secret"></td>
+                <td>Client Secret</td>
+                <td>(header)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td>Username  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control gst" name="username" placeholder="Username"></td>
+                <td>User Name</td>
+                <td>(header)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td>Auth Token  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control gst" name="auth-token" placeholder="Auth Token"></td>
+                <td>Auth Token</td>
+                <td>(header)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td>GSTIN  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control gst" name="gstin" placeholder="GSTIN"></td>
+                <td>GSTIN number</td>
+                <td>(header)</td>
+                <td>string</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <button class="btn btn-primary" onclick="runGST()">Execute</button>
+
+          <hr>
+          <h6>Curl</h6><pre id="gstCurl"></pre>
+          <h6>Request URL</h6><pre id="gstUrl"></pre>
+          <h6>Status Code</h6><pre id="gstStatusCode"></pre>
+          <h6>Response</h6><pre id="gstRes"></pre>
+        </div>
+      </div>
+
+    <!-- ================================================= -->
+    <!-- GENERATE IRN -->
+    <!-- ================================================= -->
+    <div class="mb-3">
+        <div class="api-header" data-bs-toggle="collapse" data-bs-target="#irnBox">
+            <span class="badge text-bg-success rounded-pill me-2">POST</span>
+            Generate IRN
+        </div>
+
+        <div class="collapse api-box" id="irnBox">
+          <table class="table table-sm table-bordered">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Value</th>
+                <th>Description</th>
+                <th>Parameter Type</th>
+                <th>Data Type</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>email  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control irn" name="email" placeholder="Email"></td>
+                <td>User Email</td>
+                <td>(query)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td>ip_address  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control irn" name="ip-address" placeholder="IP Address"></td>
+                <td>IP Address</td>
+                <td>(header)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td>client_id  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control irn" name="client-id" placeholder="Client ID"></td>
+                <td>Client ID</td>
+                <td>(header)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td>client_secret  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control irn" name="client-secret" placeholder="Client Secret"></td>
+                <td>Client Secret</td>
+                <td>(header)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td>username  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control irn" name="username" placeholder="Username"></td>
+                <td>User Name</td>
+                <td>(header)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td>auth_token  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control irn" name="auth-token" placeholder="Auth Token"></td>
+                <td>Auth Token</td>
+                <td>(header)</td>
+                <td>string</td>
+              </tr>
+              <tr>
+                <td>gstin  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                <td><input class="form-control irn" name="gstin" placeholder="GSTIN"></td>
+                <td>GSTIN number</td>
+                <td>(header)</td>
+                <td>string</td>
+              </tr>
+
+                
+            </tbody>
+          </table>
+          <textarea class="form-control irn mb-3" rows="6" name="body">
+            {
+              "Version": "1.1",
+              "TranDtls": {
+                "TaxSch": "GST",
+                "SupTyp": "B2B"
+              },
+              "DocDtls": {
+                "Typ": "INV",
+                "No": "INV-1592",
+                "Dt": "23/01/2026"
+              },
+              "SellerDtls": {
+                "Gstin": "29AARFB4347G000",
+                "LglNm": "NIC company pvt ltd",
+                "Addr1": "5th block",
+                "Loc": "BENGALURU",
+                "Pin": 560001,
+                "Stcd": "29"
+              },
+              "BuyerDtls": {
+                "Gstin": "29AWGPV7107B1Z1",
+                "LglNm": "XYZ company pvt ltd",
+                "Addr1": "7th block",
+                "Loc": "BENGALURU",
+                "Pin": 562160,
+                "Pos": "29",
+                "Stcd": "29"
+              },
+              "ItemList": [
+                {
+                  "SlNo": "1",
+                  "PrdDesc": "Rice",
+                  "IsServc": "N",
+                  "HsnCd": "1001",
+                  "Qty": 10,
+                  "Unit": "BAG",
+                  "UnitPrice": 100,
+                  "TotAmt": 1000,
+                  "Discount": 0,
+                  "AssAmt": 1000,
+                  "GstRt": 5,
+                  "CgstAmt": 25,
+                  "SgstAmt": 25,
+                  "IgstAmt": 0,
+                  "TotItemVal": 1050
+                }
+              ],
+              "ValDtls": {
+                "AssVal": 1000,
+                "CgstVal": 25,
+                "SgstVal": 25,
+                "IgstVal": 0,
+                "TotInvVal": 1050
+              }
+            }
+          </textarea>
+          <button class="btn btn-success" onclick="runIRN()">Execute</button>
+
+          <hr>
+          <h6>Curl</h6><pre id="irnCurl"></pre>
+          <h6>Request URL</h6><pre id="irnUrl"></pre>
+          <h6>Status Code</h6><pre id="irnStatusCode"></pre>
+          <h6>Response</h6><pre id="irnRes"></pre>
+        </div>
+      </div>
+
+    <!-- ================================================= -->
+    <!-- GET IRN -->
+    <!-- ================================================= -->
+      <div class="mb-3">
+          <div class="api-header" data-bs-toggle="collapse" data-bs-target="#getIrnBox">
+              <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+              Get IRN Details
+          </div>
+
+          <div class="collapse api-box" id="getIrnBox">
+            <table class="table table-sm table-bordered">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Value</th>
+                  <th>Description</th>
+                  <th>Parameter Type</th>
+                  <th>Data Type</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>IRN  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control getirn" name="param1" placeholder="IRN"></td>
+                  <td>Invoice Reference Number</td>
+                  <td>(query)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Email  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control getirn" name="email" placeholder="Email"></td>
+                  <td>User Email</td>
+                  <td>(query)</td>
+                  <td>string</td>
+                </tr>
+                <tr>  
+                  <td>IP Address  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control getirn" name="ip-address" placeholder="IP Address"></td>
+                  <td>IP Address</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Client ID  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control getirn" name="client-id" placeholder="Client ID"></td>
+                  <td>Client ID</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Client Secret  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control getirn" name="client-secret" placeholder="Client Secret"></td>
+                  <td>Client Secret</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Username  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control getirn" name="username" placeholder="Username"></td>
+                  <td>User Name</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Auth Token  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control getirn" name="auth-token" placeholder="Auth Token"></td>
+                  <td>Auth Token</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+              </tbody>  
+            </table>
+
+            <button class="btn btn-primary" onclick="runGetIRN()">Execute</button>
+
+            <hr>
+          <h6>Curl</h6><pre id="getirnCurl"></pre>
+          <h6>Request URL</h6><pre id="getirnUrl"></pre>
+          <h6>Status Code</h6><pre id="getirnStatusCode"></pre>
+          <h6>Response</h6><pre id="getirnRes"></pre>
+        </div>
+      </div>
+
+    <!-- ================================================= -->
+    <!-- GENERATE EWB -->
+    <!-- ================================================= -->
+      <div class="mb-3">
+          <div class="api-header" data-bs-toggle="collapse" data-bs-target="#ewbBox">
+              <span class="badge text-bg-success rounded-pill me-2">POST</span>
+              Generate E-Way Bill
+          </div>
+
+          <div class="collapse api-box" id="ewbBox">  
+            <table class="table table-sm table-bordered">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Value</th>
+                  <th>Description</th>
+                  <th>Parameter Type</th>
+                  <th>Data Type</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>Email  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control ewb" name="email" placeholder="Email"></td>
+                  <td>User Email</td>
+                  <td>(query)</td>
+                  <td>string</td>
+                </tr>
+                <tr>  
+                  <td>IP Address  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control ewb" name="ip-address" placeholder="IP Address"></td>
+                  <td>IP Address</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Client ID  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control ewb" name="client-id" placeholder="Client ID"></td>
+                  <td>Client ID</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Client Secret  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control ewb" name="client-secret" placeholder="Client Secret"></td>
+                  <td>Client Secret</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Username  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control ewb" name="username" placeholder="Username"></td>
+                  <td>User Name</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Auth Token  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control ewb" name="auth-token" placeholder="Auth Token"></td>
+                  <td>Auth Token</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>GSTIN  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control ewb" name="gstin" placeholder="GSTIN"></td>
+                  <td>GSTIN number</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+              </tbody>  
+            </table>
+              <textarea class="form-control ewb mb-3" rows="6" name="body">
+                {
+                  "Irn": "28baf5a1dc488417b1ea56b3ceffe6081cb076ab3c7ef427de93894e49569f05",
+                  "Distance": 50, 
+                  "TransMode": "1",
+                  "TransId": "12AWGPV7107B1Z1",
+                  "TransName": "trans name",
+                  "TransDocDt": "23/01/2026",
+                  "TransDocNo": "TRAN/DOC/11",
+                  "VehNo": "KA12ER1234",
+                  "VehType": "R"
+                }
+              </textarea>
+              <button class="btn btn-success" onclick="runEWB()">Execute</button>
+
+              <hr>
+              <h6>Curl</h6><pre id="ewbCurl"></pre>
+              <h6>Request URL</h6><pre id="ewbUrl"></pre>
+              <h6>Status Code</h6><pre id="ewbStatusCode"></pre>
+              <h6>Response</h6><pre id="ewbRes"></pre>
+          </div>
+      </div>  
+
+    <!-- ================================================= -->
+    <!-- GET EWB -->
+    <!-- ================================================= -->
+      <div class="mb-3">
+          <div class="api-header" data-bs-toggle="collapse" data-bs-target="#getEwbBox">
+              <span class="badge text-bg-primary rounded-pill me-2">GET</span>
+              Get E-Way Bill by IRN
+          </div>
+          <div class="collapse api-box" id="getEwbBox"> 
+            <table class="table table-sm table-bordered">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Value</th>
+                  <th>Description</th>
+                  <th>Parameter Type</th>
+                  <th>Data Type</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>IRN  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control getewb" name="param1" placeholder="IRN"></td>
+                  <td>Invoice Reference Number</td>
+                  <td>(query)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Email  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control getewb" name="email" placeholder="Email"></td>
+                  <td>User Email</td>
+                  <td>(query)</td>
+                  <td>string</td>
+                </tr>
+                <tr>  
+                  <td>IP Address  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control getewb" name="ip-address" placeholder="IP Address"></td>
+                  <td>IP Address</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Client ID  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control getewb" name="client-id" placeholder="Client ID"></td>
+                  <td>Client ID</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Client Secret  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control getewb" name="client-secret" placeholder="Client Secret"></td>
+                  <td>Client Secret</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Username  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control getewb" name="username" placeholder="Username"></td>
+                  <td>User Name</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Auth Token  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control getewb" name="auth-token" placeholder="Auth Token"></td>
+                  <td>Auth Token</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>GSTIN  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control getewb" name="gstin" placeholder="GSTIN"></td>
+                  <td>GSTIN number</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+              </tbody>
+            </table>
+              <button class="btn btn-success" onclick="runGetEWB()">Execute</button>
+
+              <hr>
+              <h6>Curl</h6><pre id="getewbCurl"></pre>
+              <h6>Request URL</h6><pre id="getewbUrl"></pre>
+              <h6>Status Code</h6><pre id="getewbStatusCode"></pre>
+              <h6>Response</h6><pre id="getewbRes"></pre>
+          </div>
+      </div>
+
+    <!-- ================================================= -->
+    <!-- CANCEL IRN -->
+    <!-- ================================================= -->
+      <div class="mb-3">
+          <div class="api-header" data-bs-toggle="collapse" data-bs-target="#cancelIrnBox">
+              <span class="badge text-bg-success rounded-pill me-2">POST</span>
+              Cancel IRN
+          </div>
+
+          <div class="collapse api-box" id="cancelIrnBox">  
+            <table class="table table-sm table-bordered">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Value</th>
+                  <th>Description</th>
+                  <th>Parameter Type</th>
+                  <th>Data Type</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>Email  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control cancelirn" name="email" placeholder="Email"></td>
+                  <td>User Email</td>
+                  <td>(query)</td>
+                  <td>string</td>
+                </tr>
+                <tr>  
+                  <td>IP Address  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control cancelirn" name="ip-address" placeholder="IP Address"></td>
+                  <td>IP Address</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Client ID  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control cancelirn" name="client-id" placeholder="Client ID"></td>
+                  <td>Client ID</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Client Secret  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control cancelirn" name="client-secret" placeholder="Client Secret"></td>
+                  <td>Client Secret</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Username  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control cancelirn" name="username" placeholder="Username"></td>
+                  <td>User Name</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>Auth Token  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control cancelirn" name="auth-token" placeholder="Auth Token"></td>
+                  <td>Auth Token</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+                <tr>
+                  <td>GSTIN  <span class="text-danger">*</span> <sup class="text-danger">required</sup></td>
+                  <td><input class="form-control cancelirn" name="gstin" placeholder="GSTIN"></td>
+                  <td>GSTIN number</td>
+                  <td>(header)</td>
+                  <td>string</td>
+                </tr>
+              </tbody>
+            </table>
+              <textarea class="form-control cancelirn mb-3" rows="6" name="body">
+                {
+                  "Irn":"487ce75531b34919b6b484ec4d50674d05120c147690b9e52d5d1814cc1244f1",
+                  "CnlRsn":"1",
+                  "CnlRem":"Wrong entry"
+                }
+              </textarea>
+              <button class="btn btn-success" onclick="runCancelIRN()">Execute</button>
+
+              <hr>
+              <h6>Curl</h6><pre id="cancelirnCurl"></pre>
+              <h6>Request URL</h6><pre id="cancelirnUrl"></pre>
+              <h6>Status Code</h6><pre id="cancelirnStatusCode"></pre>
+              <h6>Response</h6><pre id="cancelirnRes"></pre>
+
+          </div>
+
+
+      </div>  
+    </div>
+      <!-- ================= FOOTER ================= -->
+    <footer class="bg-primary text-white text-center py-3 shadow-sm fixed-bottom">
+      <small class="text-white"> &copy; 2026 Parione. All Rights Reserved.</small>
+    </footer>
+  </body>
+
+  <script>
+      if (!localStorage.getItem('hvt_token')) {
+        window.location.href = '../login.html';
+      }
+    </script>
+
+
+  <script>
+  function logout(){
+    localStorage.clear();
+    window.location.href='../login.html';
+  }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="einv_utils.js"></script>
+  <script src="einv_app.js"></script>
+</html>

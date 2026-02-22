@@ -1,0 +1,163 @@
+{
+  "info": {
+    "name": "parione-nic-backend",
+    "_postman_id": "parione-nic-backend-collection",
+    "description": "API endpoints for clients, logs, and NIC e-Invoice auth",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3001" },
+    { "key": "client_id", "value": "1" },
+    { "key": "bearer_token", "value": "MXwxNzcwMzg0Nzk3" },
+    { "key": "email", "value": "testapi@gmail.com" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/", "protocol": "http", "host": ["localhost"], "port": ["3001"], "path": ["/"] }
+      }
+    },
+    {
+      "name": "NIC e-INVOICE AUTH",
+      "item": [
+        {
+          "name": "POST NIC Auth",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{bearer_token}}", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" },
+              { "key": "client-id", "value": "1", "type": "text" },
+              { "key": "client-secret", "value": "test_secret", "type": "text" },
+              { "key": "gstin", "value": "29AARFB4347G000", "type": "text" },
+              { "key": "ip-address", "value": "192.168.1.1", "type": "text" },
+              { "key": "username", "value": "gst_username", "type": "text" },
+              { "key": "password", "value": "gst_password", "type": "text" }
+            ],
+            "body": { "mode": "raw", "raw": "" },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/nic?email={{email}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": ["3001"],
+              "path": ["api", "auth", "nic"],
+              "query": [{ "key": "email", "value": "{{email}}" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CLIENTS",
+      "item": [
+        {
+          "name": "GET All Clients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/clients", "protocol": "http", "host": ["localhost"], "port": ["3001"], "path": ["api", "clients"] }
+          }
+        },
+        {
+          "name": "GET Client by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/clients/{{client_id}}", "protocol": "http", "host": ["localhost"], "port": ["3001"], "path": ["api", "clients", "{{client_id}}"] }
+          }
+        },
+        {
+          "name": "CREATE New Client",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_name\": \"New Company\",\n  \"email\": \"newclient@example.com\",\n  \"gstin\": \"29AAAA0000B000\",\n  \"api_username\": \"newuser\",\n  \"api_password\": \"securepass123\",\n  \"token\": \"token123\",\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/clients", "protocol": "http", "host": ["localhost"], "port": ["3001"], "path": ["api", "clients"] }
+          }
+        },
+        {
+          "name": "UPDATE Client",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_name\": \"Updated Company Name\",\n  \"email\": \"updated@example.com\",\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/clients/{{client_id}}", "protocol": "http", "host": ["localhost"], "port": ["3001"], "path": ["api", "clients", "{{client_id}}"] }
+          }
+        },
+        {
+          "name": "DELETE Client",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/clients/{{client_id}}", "protocol": "http", "host": ["localhost"], "port": ["3001"], "path": ["api", "clients", "{{client_id}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "LOGS",
+      "item": [
+        {
+          "name": "GET All Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/logs", "protocol": "http", "host": ["localhost"], "port": ["3001"], "path": ["api", "logs"] }
+          }
+        },
+        {
+          "name": "GET Logs by Client ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logs?client_id={{client_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": ["3001"],
+              "path": ["api", "logs"],
+              "query": [{ "key": "client_id", "value": "{{client_id}}" }]
+            }
+          }
+        },
+        {
+          "name": "GET Log by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/logs/1", "protocol": "http", "host": ["localhost"], "port": ["3001"], "path": ["api", "logs", "1"] }
+          }
+        },
+        {
+          "name": "CREATE Log Entry",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": 1,\n  \"email\": \"testapi@gmail.com\",\n  \"endpoint\": \"/api/clients\",\n  \"method\": \"GET\",\n  \"status_code\": 200,\n  \"response_time_ms\": 45,\n  \"ip_address\": \"192.168.1.1\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/logs", "protocol": "http", "host": ["localhost"], "port": ["3001"], "path": ["api", "logs"] }
+          }
+        },
+        {
+          "name": "DELETE Log",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/logs/1", "protocol": "http", "host": ["localhost"], "port": ["3001"], "path": ["api", "logs", "1"] }
+          }
+        }
+      ]
+    }
+  ]
+}
